@@ -42,12 +42,48 @@ published.
 | Field        | Type                         | Notes                                  |
 | ------------ | ---------------------------- | -------------------------------------- |
 | `order`      | integer                      | Lower numbers appear first (default 0) |
-| `liveUrl`    | `https://` URL               | Deployed project or documentation      |
-| `liveKind`   | `app`, `demo`, `docs`        | Label for `liveUrl` (default `demo`)   |
-| `docsUrl`    | `https://` URL               | Separate documentation link            |
+| `links`      | array of link objects        | Extra links rendered in order          |
 | `featured`   | boolean                      | Shows the project on the home page     |
 | `highlights` | `{ en: string[], "pt-br": string[] }` | Short bullet list on the detail page |
 | `images`     | array of image objects       | Gallery; omitted when empty            |
+
+## Adding links
+
+Every project already renders its `repoUrl` as a “Source code” link. Use the
+optional `links` array for any additional destinations; the order in the array
+is the order on the page.
+
+```json
+"links": [
+  {
+    "linkKind": "app",
+    "linkUrl": "https://meupreco.phlm.dev.br/",
+    "linkText": {
+      "en": "Live app",
+      "pt-br": "App ao vivo"
+    }
+  },
+  {
+    "linkKind": "docs",
+    "linkUrl": "https://example.com/docs",
+    "linkText": {
+      "en": "Guides",
+      "pt-br": "Guias"
+    },
+    "icon": "external"
+  }
+]
+```
+
+| Field      | Type                                      | Notes                                                                 |
+| ---------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| `linkKind` | `app`, `demo`, `docs`, `source`, `other`  | Semantic kind; `app` and `demo` links get the primary button style    |
+| `linkUrl`  | `https://` URL                            | Required; plain `http://` is rejected                                 |
+| `linkText` | `{ en, "pt-br" }` or a single string      | Optional. When omitted, the label comes from the UI dictionary by kind |
+| `icon`     | `external`, `github`, `linkedin`, `mail`, `link` | Optional. Defaults to the generic link icon                    |
+
+Do not duplicate `repoUrl` inside `links`; the source link is rendered
+automatically.
 
 ## Adding images
 

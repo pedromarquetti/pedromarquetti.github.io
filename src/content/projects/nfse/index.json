@@ -24,8 +24,16 @@
   "order": 3,
   "stack": ["JavaScript", "HTML"],
   "repoUrl": "https://github.com/pedromarquetti/NFSe",
-  "liveUrl": "https://pedromarquetti.github.io/NFSe/",
-  "liveKind": "demo",
+  "links": [
+    {
+      "linkKind": "demo",
+      "linkUrl": "https://pedromarquetti.github.io/NFSe/",
+      "linkText": {
+        "en": "Live demo",
+        "pt-br": "Demonstração ao vivo"
+      }
+    }
+  ],
   "status": "learning",
   "featured": false
 }

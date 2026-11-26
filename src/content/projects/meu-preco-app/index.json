@@ -24,8 +24,24 @@
   "order": 1,
   "stack": ["Dart", "Flutter"],
   "repoUrl": "https://github.com/pedromarquetti/meu-preco-flutter",
-  "liveUrl": "https://meupreco.phlm.dev.br/",
-  "liveKind": "app",
+  "links": [
+    {
+      "linkKind": "other",
+      "linkUrl": "https://github.com/pedromarquetti/meu-preco-flutter/releases/latest/download/app-release.apk",
+      "linkText": {
+        "en": "APK Download",
+        "pt-br": "Download do APK"
+      }
+    },
+    {
+      "linkKind": "app",
+      "linkUrl": "https://meupreco.phlm.dev.br/",
+      "linkText": {
+        "en": "Live app",
+        "pt-br": "App ao vivo"
+      }
+    }
+  ],
   "status": "active",
   "featured": true
 }

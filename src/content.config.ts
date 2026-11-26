@@ -16,6 +16,16 @@ const httpsUrl = z
   .url()
   .refine((value) => value.startsWith("https://"), "URL must use https://");
 
+const projectLink = z.object({
+  linkKind: z.enum(["app", "demo", "docs", "source", "other"]).default("other"),
+  linkUrl: httpsUrl,
+  // A localized label, or a single string for names that read the same in both
+  // locales. When omitted, the label comes from the i18n dictionary by kind.
+  linkText: z.union([z.string().min(1), localized]).optional(),
+  // Falls back to the generic link icon in ProjectLinks.astro.
+  icon: z.enum(["external", "github", "linkedin", "mail", "link"]).optional(),
+});
+
 const projects = defineCollection({
   loader: glob({ base: "./src/content/projects", pattern: "**/index.json" }),
   schema: ({ image }) =>
@@ -40,9 +50,7 @@ const projects = defineCollection({
       order: z.number().int().default(0),
       stack: z.array(z.string().min(1)).min(1),
       repoUrl: httpsUrl,
-      liveUrl: httpsUrl.optional(),
-      liveKind: z.enum(["app", "demo", "docs"]).default("demo"),
-      docsUrl: httpsUrl.optional(),
+      links: z.array(projectLink).default([]),
       status: z.enum(["active", "maintained", "archived", "learning"]),
       featured: z.boolean().default(false),
       highlights: localizedList.optional(),

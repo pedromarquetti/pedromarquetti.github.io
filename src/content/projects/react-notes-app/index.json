@@ -24,8 +24,16 @@
   "order": 7,
   "stack": ["React", "TypeScript"],
   "repoUrl": "https://github.com/pedromarquetti/react-notes-app",
-  "liveUrl": "https://pedromarquetti.github.io/react-notes-app/",
-  "liveKind": "demo",
+  "links": [
+    {
+      "linkKind": "demo",
+      "linkUrl": "https://pedromarquetti.github.io/react-notes-app/",
+      "linkText": {
+        "en": "Live demo",
+        "pt-br": "Demonstração ao vivo"
+      }
+    }
+  ],
   "status": "learning",
   "featured": false
 }

@@ -24,10 +24,14 @@ export function statusKey(status: Project["data"]["status"]): UIKey {
   return `status.${status}`;
 }
 
-export function liveKey(kind: Project["data"]["liveKind"]): UIKey {
-  if (kind === "docs") return "link.docs";
+export function linkKey(
+  kind: Project["data"]["links"][number]["linkKind"],
+): UIKey {
   if (kind === "app") return "link.app";
-  return "link.live";
+  if (kind === "demo") return "link.live";
+  if (kind === "docs") return "link.docs";
+  if (kind === "source") return "link.source";
+  return "link.other";
 }
 
 export function projectHref(locale: Locale, project: Project): string {

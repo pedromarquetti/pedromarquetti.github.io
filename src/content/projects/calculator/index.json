@@ -24,8 +24,16 @@
   "order": 8,
   "stack": ["JavaScript", "CSS", "HTML"],
   "repoUrl": "https://github.com/pedromarquetti/calculator",
-  "liveUrl": "https://pedromarquetti.github.io/calculator/",
-  "liveKind": "demo",
+  "links": [
+    {
+      "linkKind": "demo",
+      "linkUrl": "https://pedromarquetti.github.io/calculator/",
+      "linkText": {
+        "en": "Live demo",
+        "pt-br": "Demonstração ao vivo"
+      }
+    }
+  ],
   "status": "learning",
   "featured": false
 }

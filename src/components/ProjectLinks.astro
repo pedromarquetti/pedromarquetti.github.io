@@ -2,7 +2,7 @@
 import Icon from "./Icon.astro";
 import type { Locale } from "../i18n/locales";
 import { t } from "../i18n/utils";
-import { liveKey, type Project } from "../lib/projects";
+import { linkKey, type Project } from "../lib/projects";
 
 interface Props {
   project: Project;
@@ -11,21 +11,35 @@ interface Props {
 
 const { project, locale } = Astro.props;
 const { data } = project;
+const links = data.links ?? [];
+
+function linkLabel(link: (typeof links)[number]): string {
+  if (!link.linkText) {
+    return t(locale, linkKey(link.linkKind));
+  }
+
+  return typeof link.linkText === "string"
+    ? link.linkText
+    : link.linkText[locale];
+}
 ---
 
 <div class="project-links">
-  {data.liveUrl && (
-    <a class="project-link project-link-primary" href={data.liveUrl}>
-      {t(locale, liveKey(data.liveKind))}
-      <Icon name="external" class="icon" />
+  {links.map((link) => (
+    <a
+      class:list={[
+        "project-link",
+        {
+          "project-link-primary":
+            link.linkKind === "app" || link.linkKind === "demo",
+        },
+      ]}
+      href={link.linkUrl}
+    >
+      {linkLabel(link)}
+      <Icon name={link.icon ?? "link"} class="icon" />
     </a>
-  )}
-  {data.docsUrl && (
-    <a class="project-link" href={data.docsUrl}>
-      {t(locale, "link.docs")}
-      <Icon name="external" class="icon" />
-    </a>
-  )}
+  ))}
   <a class="project-link" href={data.repoUrl}>
     {t(locale, "link.source")}
     <Icon name="github" class="icon" />

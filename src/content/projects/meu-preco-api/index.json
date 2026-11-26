@@ -24,8 +24,24 @@
   "order": 2,
   "stack": ["Go", "PostgreSQL"],
   "repoUrl": "https://github.com/pedromarquetti/meu-preco",
-  "liveUrl": "https://pedromarquetti.github.io/meu-preco/",
-  "liveKind": "docs",
+  "links": [
+    {
+      "linkKind": "other",
+      "linkUrl": "https://hub.docker.com/repository/docker/phlm/meu-preco/general",
+      "linkText": {
+        "en": "DockerHub page",
+        "pt-br": "Página DockerHub"
+      }
+    },
+    {
+      "linkKind": "docs",
+      "linkUrl": "https://pedromarquetti.github.io/meu-preco/",
+      "linkText": {
+        "en": "API docs",
+        "pt-br": "Documentação da API"
+      }
+    }
+  ],
   "status": "active",
   "featured": true
 }

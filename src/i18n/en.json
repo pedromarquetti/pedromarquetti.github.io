@@ -47,6 +47,7 @@
   "link.app": "Live app",
   "link.docs": "API docs",
   "link.source": "Source code",
+  "link.other": "Link",
   "status.learning": "Learning project",
   "status.active": "Active",
   "status.maintained": "Maintained",

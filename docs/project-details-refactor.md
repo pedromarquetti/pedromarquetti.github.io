@@ -94,9 +94,20 @@ const projects = defineCollection({
       order: z.number().int(),
       stack: z.array(z.string().min(1)).min(1),
       repoUrl: httpsUrl,
-      liveUrl: httpsUrl.optional(),
-      liveKind: z.enum(["app", "demo", "docs"]).default("demo"),
-      docsUrl: httpsUrl.optional(),
+      links: z
+        .array(
+          z.object({
+            linkKind: z
+              .enum(["app", "demo", "docs", "source", "other"])
+              .default("other"),
+            linkUrl: httpsUrl,
+            linkText: z.union([z.string().min(1), localized]).optional(),
+            icon: z
+              .enum(["external", "github", "linkedin", "mail", "link"])
+              .optional(),
+          }),
+        )
+        .default([]),
       status: z.enum(["active", "maintained", "archived", "learning"]),
       featured: z.boolean().default(false),
       highlights: localizedList.optional(),
@@ -156,8 +167,16 @@ Notes:
   "order": 1,
   "stack": ["Dart", "Flutter"],
   "repoUrl": "https://github.com/pedromarquetti/meu-preco-flutter",
-  "liveUrl": "https://meupreco.phlm.dev.br/",
-  "liveKind": "app",
+  "links": [
+    {
+      "linkKind": "app",
+      "linkUrl": "https://meupreco.phlm.dev.br/",
+      "linkText": {
+        "en": "Live app",
+        "pt-br": "App ao vivo"
+      }
+    }
+  ],
   "status": "active",
   "featured": true
 }

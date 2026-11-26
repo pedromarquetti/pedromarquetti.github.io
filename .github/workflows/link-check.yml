@@ -1,0 +1,35 @@
+name: Link check
+
+# Weekly, non-blocking external link check. This workflow is independent from
+# CI and deploy, so dead demos never block a release; a failed run notifies the
+# repository owner through GitHub Actions.
+on:
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v7
+
+      - name: Set up node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Reads src/content/projects/*/index.json and checks repoUrl plus every
+      # links[].linkUrl. No install step is needed: the script uses Node builtins.
+      - name: Check external project links
+        run: node scripts/check-external-links.mjs

@@ -131,7 +131,12 @@ npm run check:content   # structure, slugs, empty or placeholder text
 npm run check           # TypeScript and Astro diagnostics
 npm run build           # generates the list, detail, and locale pages
 npm run check:links     # internal links across the built site
+npm run check:links:external  # repo and project links, checked over the network
 ```
+
+`check:links:external` runs automatically every Monday through
+`.github/workflows/link-check.yml`. It is separate from CI and deploy, so a dead
+demo is reported without blocking a release.
 
 The content check also enforces that every project lives at
 `src/content/projects/<slug>/index.json` and that the slug is kebab-case.

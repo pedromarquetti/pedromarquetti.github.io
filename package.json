@@ -11,6 +11,7 @@
     "check": "astro check",
     "check:content": "node scripts/check-content.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "check:links:external": "node scripts/check-external-links.mjs",
     "check:redirects": "node scripts/check-redirects.mjs",
     "check:seo": "node scripts/check-seo.mjs",
     "check:lighthouse": "lhci autorun",

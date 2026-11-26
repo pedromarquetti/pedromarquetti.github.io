@@ -46,6 +46,7 @@ To run the dev server in the background (useful in scripts), use
 | `npm run check:redirects` | Legacy redirect files, canonical, `noindex`, targets          |
 | `npm run check:seo`     | Canonicals, `hreflang`, OG, JSON-LD, sitemap, `CNAME`, robots   |
 | `npm run check:links`   | Every internal `href`/`src` in `dist/`                          |
+| `npm run check:links:external` | External project links (`repoUrl` and `links`); runs weekly in Actions |
 | `npm run check:lighthouse` | Lighthouse CI budgets (`.lighthouserc.json`)                 |
 | `npm run format`        | Format with Prettier                                            |
 
@@ -54,7 +55,8 @@ Most `check:*` scripts read `dist/`, so run `npm run build` first.
 ## Structure
 
 ```text
-.github/workflows/   ci.yml (checks) and deploy.yml (Pages)
+.github/workflows/   ci.yml (checks), deploy.yml (Pages), link-check.yml
+                     (weekly external links)
 public/              files copied as-is: CNAME, robots.txt, OG images,
                      legacy .html redirects
 scripts/             content, link, redirect, and SEO validators

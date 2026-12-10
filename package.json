@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@lhci/cli": "^0.16.1",
+    "@lhci/cli": "^0.17.0",
     "prettier": "3.10.1",
     "prettier-plugin-astro": "1.1.2",
     "typescript": "5.9.3"
